@@ -1,4 +1,9 @@
-﻿body, #switch-background
+﻿@font-face
+{
+	font-family:Digital-7 Mono;
+	src:url('digital-7 (mono).ttf');
+}
+body, #switch-background
 {
 	transition: color 3s, background-color 3s, background-image 3s;
 }
@@ -120,4 +125,5 @@ label
 	width:98%;
 	font-size:48px;
 	text-align:center;
+	font-family:'Digital-7 Mono';
 }
