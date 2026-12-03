@@ -55,11 +55,11 @@ body, #switch-background
 	width: 200px;
 }
 
-input, div, button
+/*input, div, button
 {
 	font-size:24px;
 	width:50%;
-}
+}*/
 input
 {
 	text-align:right;
@@ -120,10 +120,15 @@ label
 
 /*//////////////////////////////////////////////////////////////////////////////////////////*/
 
-#clock, #clock div
+#clock/*, #clock div*/
 {
 	width:98%;
 	font-size:48px;
 	text-align:center;
 	font-family:'Digital-7 Mono';
 }
+    #clock-controls
+    {
+	   font-size:22px;
+	   align-self:center;
+    }
