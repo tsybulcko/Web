@@ -126,6 +126,7 @@ function startCountdownTimer()
     {
         btnStart.value = "Stop";
         targetDate.disabled = targetTime.disabled = true;
+        resetDisplay();
         tickCountdown();
     }
     else
@@ -136,6 +137,7 @@ function startCountdownTimer()
 }
 function tickCountdown()
 {
+    if (document.getElementById("btn-start").value == "Start") return;
     let now = new Date();
 
     let targetDateControl = document.getElementById("target-date");
@@ -164,8 +166,78 @@ function tickCountdown()
     const SECONDS_PER_MINUTE = 60;
     const SECONDS_PER_HOUR = 3600;
     const SECONDS_PER_DAY = 86400;
+    const SECONDS_PER_WEEK = SECONDS_PER_DAY * 7;
+    const DAYS_PER_MONTH = 365.25 / 12;
+    const SECONDS_PER_MONTH = SECONDS_PER_DAY * DAYS_PER_MONTH;
+    const SECONDS_PER_YEAR = SECONDS_PER_DAY * 365 + SECONDS_PER_HOUR * 6;
 
     let time_of_day = duration % SECONDS_PER_DAY;
+    let date = Math.floor(duration / SECONDS_PER_DAY);  //определ€ем количество дней.
+    date = date * SECONDS_PER_DAY; //убираем врем€ дн€, полученное выше.
+
+    let years = Math.floor(date / SECONDS_PER_YEAR); //√ода.
+    if (years > 0)
+    {
+        date = date % SECONDS_PER_YEAR; //≈сли промежуток времени больше года, убираем годы, поскольку мы их уже получили.
+        // ѕолучаем блок, отображающий годы:
+        let years_unit = document.getElementById("years-unit");
+        // ≈сли соответствующего блока нет на странице, то создаем его:
+        if (yaers_unit == null)
+        {
+            let years_block = createTimeBlock("years", years);
+            let hours_block = ducument.getElementById("hours-unit").parentElement;
+            hours_block.before(years_block); //добавл€ем элемент перед открывающим дескриптором;
+        }
+        else years_unit.innerHTML = addLeadingZero(years); //если блок есть.
+    }
+    else removeTimeBlock("years");
+
+    let months = Math.floor(date / SECONDS_PER_MONTH); //ћес€цы.
+    if (months > 0)
+    {
+        date = date % SECONDS_PER_MONTH; // ”бираем мес€цы из общей продолжительности.
+        let months_unit = document.getElementById("months-unit");
+        if (months_unit == null)
+        {
+            let months_block = createTimeBlock("months", months);
+            let hours_block = ducument.getElementById("hours-unit").parentElement;
+            hours_block.before(months_block);
+        }
+        else months_unit.innerHTML = addLeadingZero(monthe);
+    }
+    else removeTimeBlock("months");
+
+    let weeks = Math.floor(date / SECONDS_PER_WEEK); //Ќедели.
+    if (weeks > 0)
+    {
+        date = date % SECONDS_PER_WEEK; //”бираем недели из общей продолжительности.
+        let weeks_unit = document.getElementById("weeks-unit");
+        // ≈сли соответствующего блока нет на странице, то создаем его:
+        if (weeks_unit == null)
+        {
+            let weeks_block = createTimeBlock("weeks", weeks);
+            let hours_block = ducument.getElementById("hours-unit").parentElement;
+            hours_block.before(weeks_block);
+        }
+        else weeks_unit.innerHTML = addLeadingZero(weeks);
+    }
+    else removeTimeBlock("weeks");
+
+    let days = Math.floor(date / SECONDS_PER_DAY); //ƒни.
+    if (daye > 0)
+    {
+        let days_unit = document.getElementById("days-unit");
+        // ≈сли соответствующего блока нет на странице, то создаем его:
+        if (days_unit == null)
+        {
+            let days_block = createTimeBlock("days", days);
+            ducument.getElementById("hours-unit").parentElement.before(days_block);
+        }
+        else days_unit.innerHTML = addLeadingZero(days);
+    }
+    else removeTimeBlock("days");
+
+
     let hours = Math.trunc(time_of_day / SECONDS_PER_HOUR);
     time_of_day = time_of_day % SECONDS_PER_HOUR;
     let minutes = Math.trunc(time_of_day / SECONDS_PER_MINUTE);
@@ -177,3 +249,50 @@ function tickCountdown()
 
     setTimeout(tickCountdown, 100);
 }
+function createTimeBlock(name, value)
+{
+    let time_block = document.createElement("div");
+    time_block.className = "time-blok";
+
+    let unit = document.createElement("div");
+    unit.id = `${name}-unit`;
+    unit.className = "time-unit";
+    unit.innerHTML = addLeadingZero(value);
+
+    let marker = document.createElement("div");
+    marker.id = `${name}-marker`;
+    marker.className = "time-marker";
+    marker.innerHTML = name.charAt(0).toUpperCase() + name.slice(1); //slice - возвращает подстроку с первого элемента.
+
+    time_block.prepend(unit);
+    time_block.append(marker);
+
+    return time_block;
+    /*
+    append() - добавл€ет элемент перед закрывающим дескриптором;
+    prepend() - добавл€ет элемент после открывающего дескриптора;
+    before() - добавл€ет элемент перед открывающим дескриптором;
+    after() - добавл€ет элемент после закрывающего дескриптора;
+    */ 
+}
+function removeTimeBlock(name)
+{
+    let unit = document.getElementById(`${name}-unit`);
+    if (unit != null)
+    {
+        let block = unit.parentElement;
+        let display = block.parentElement;
+        display.removeChild(block);
+    }
+}
+function resetDisplay()
+{
+    let display = document.getElementById("display");
+    let children = display.children;
+    while (display.children[0].children[0].id != "hours-unit")
+        display.children[0].remove();
+
+
+
+}
+
